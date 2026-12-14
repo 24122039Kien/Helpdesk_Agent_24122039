@@ -1,0 +1,10 @@
+[
+  {"sku": "DTH-120", "ten": "Đào thế Nhật Tân 1m2", "loai": "dao the", "chieu_cao_cm": 120, "gia_vnd": 1800000, "so_luong_con": 14, "mo_ta": "Đào thế dáng trực, nụ nhiều, hợp phòng khách nhỏ"},
+  {"sku": "DTH-150", "ten": "Đào thế Nhật Tân 1m5", "loai": "dao the", "chieu_cao_cm": 150, "gia_vnd": 3500000, "so_luong_con": 6, "mo_ta": "Đào thế dáng hoành, kèm chậu nhựa giả gốm"},
+  {"sku": "DTH-200", "ten": "Đào thế cổ thụ 2m", "loai": "dao the", "chieu_cao_cm": 200, "gia_vnd": 8500000, "so_luong_con": 0, "mo_ta": "Gốc lớn trên 10 năm tuổi, đặt trước 15 ngày"},
+  {"sku": "DCA-180", "ten": "Đào cành bích 1m8", "loai": "dao canh", "chieu_cao_cm": 180, "gia_vnd": 650000, "so_luong_con": 40, "mo_ta": "Cành cắt cắm bình, chơi được 2-3 tuần"},
+  {"sku": "DMI-050", "ten": "Đào chậu mini để bàn", "loai": "dao chau mini", "chieu_cao_cm": 50, "gia_vnd": 450000, "so_luong_con": 25, "mo_ta": "Chậu sứ nhỏ, hợp bàn làm việc"},
+  {"sku": "DBI-150", "ten": "Đào bích chậu 1m5", "loai": "dao bich", "chieu_cao_cm": 150, "gia_vnd": 4200000, "so_luong_con": 3, "mo_ta": "Hoa kép đỏ thắm, số lượng ít"},
+  {"sku": "DPH-120", "ten": "Đào phai chậu 1m2", "loai": "dao phai", "chieu_cao_cm": 120, "gia_vnd": 2200000, "so_luong_con": 9, "mo_ta": "Hoa hồng phấn, cánh đơn"},
+  {"sku": "CSU-040", "ten": "Chậu sứ Bát Tràng 40cm", "loai": "chau", "chieu_cao_cm": 40, "gia_vnd": 350000, "so_luong_con": 12, "mo_ta": "Chậu men lam trưng đào thế 1m2-1m5"}
+]
