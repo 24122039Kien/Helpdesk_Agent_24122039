@@ -1,4 +1,5 @@
-"""Vòng lặp Helpdesk Agent viết tay, theo demo s1_03 (vòng lặp + ngân sách bước).
+"""Vòng lặp Helpdesk Agent viết tay, theo demo s1_03 (vòng lặp + ngân sách bước)
+và s1_04 (bộ phát hiện lặp do harness đếm, không hỏi model "xong chưa").
 
 Một vòng gồm 5 chặng; chỉ chặng 2 là của model, còn lại là harness (code của mình):
   1. dựng ngữ cảnh -> 2. model chọn hành động -> 3. harness gọi tool
@@ -48,11 +49,18 @@ def execute(call, tools):
         return {"error": f"Tool {call['name']} lỗi: {e}", "goi_y": "Đừng gọi lại; báo khách và chuyển nhân viên"}
 
 
-def run_agent(question, budget=6, tools=TOOLS, schemas=SCHEMAS, fake=fake_agent) -> AgentResult:
+def call_key(call):
+    """Khoá nhận diện một hành động: cùng tên tool + cùng tham số (thứ tự key không quan trọng)."""
+    return call["name"] + json.dumps(call["args"], sort_keys=True, ensure_ascii=False)
+
+
+def run_agent(question, budget=6, max_repeats=2, tools=TOOLS, schemas=SCHEMAS, fake=fake_agent) -> AgentResult:
+    """max_repeats: số lần tối đa một (tool, args) được chạy; None hoặc 0 thì tắt bộ phát hiện lặp."""
     intent = classify_intent(question)                                    # tính năng 1
     trace = [f"intent: {intent.model_dump_json()}"]
     messages = [{"role": "system", "content": agent_system(intent)},
                 {"role": "user", "content": question}]
+    seen = {}                                                             # (tool, args) -> số lần đã gọi
 
     def stop(status, answer, step):
         handoff = status != "done" or intent.intent in NEEDS_HUMAN
@@ -66,6 +74,12 @@ def run_agent(question, budget=6, tools=TOOLS, schemas=SCHEMAS, fake=fake_agent)
             trace.append(f"step {step}: trả lời cuối")
             return stop("done", (reply["content"] or "").strip() or HANDOFF_MSG, step)
         for call in reply["tool_calls"]:                                  # harness gọi tool
+            key = call_key(call)
+            seen[key] = seen.get(key, 0) + 1
+            if max_repeats and seen[key] > max_repeats:                   # bộ phát hiện lặp
+                trace.append(f"step {step}: {call['name']}({_short(call['args'])}) lặp lần {seen[key]} "
+                             f"> max_repeats={max_repeats}, không chạy")
+                return stop("loop_detected", HANDOFF_MSG, step)
             result = execute(call, tools)
             trace.append(f"step {step}: {call['name']}({_short(call['args'])}) -> {_short(result)}")
             messages.append(tool_msg(call["id"], result))
